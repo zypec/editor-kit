@@ -7,7 +7,9 @@ how a product uses it is in `README.md`; keep that file true in the same commit 
   American way. Text a player reads (the page's messages in `relay.js`) uses no em dash and no middle
   dot as a separator.
 - Nothing here knows a product: a name, a command, a header or a path of one product comes in
-  through `RelayLink.Builder` or `relay.configure()`.
+  through `RelayLink.Builder`, `relay.configure()` or the `kit` hooks in `web/ui/base.js`.
+- Particles+'s editor runs on `web/ui`: a change there is checked with its jsdom suites
+  (`.claude/editor-harness` in that repository, `npm test`) before it is published.
 - The Java part targets **Java 16** and uses only what Gson 2.8.0 has, because Particles+ runs on
   Minecraft 1.16. No Bukkit.
 - The protocol between `web/net/relay.js` and `RelayLink` is one thing: change both together, and a

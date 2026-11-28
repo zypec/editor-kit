@@ -16,6 +16,7 @@ fragment, which a browser never sends anywhere: the relay carries bytes it canno
 |---|---|
 | `src/main/java` | `dev.zypec.editorkit.RelayLink`, the plugin's end: dials the relay, hands out links, opens what tabs send and asks the plugin's own HTTP server on `127.0.0.1` with a token |
 | `web/net/relay.js` | The page's end: reads the link, opens the socket, `relay.fetch(path, init)` is `fetch` for the plugin's API |
+| `web/ui` | The interface pieces both editors are built of: windows (`dialog`), questions (`ask`, `askSure`), dropdowns (`select`, `choiceHtml`), switches, sliders that fill to the knob, buttons held to act, boxes under a control (`floatBox`), tooltips for every title, a color picker, lists reordered by dragging (`sortable`), toasts, glyphs (`ico`, `iconButton`), the theme switch, and `ui.css`, their look |
 | `relay/worker.js` | The relay itself, deployed once per product |
 | `web/test` | The tunnel's suite, `node web/test/tunnel.js` |
 
@@ -69,6 +70,28 @@ as `kit/net/relay.js`. It is a plain script that defines `relay`:
 
 `relay.linked()` tells whether the address carries a link before anything is opened, for a page that
 also has another way to its server.
+
+## The interface
+
+`web/ui` is plain scripts too, read in this order: `base.js` (`$`, `esc`, `plain`, and `kit`, the
+hooks), `icons.js`, `controls.js`, `popups.js`, `colorpicker.js`, `ask.js`, `dialog.js`,
+`toasts.js`, `sortable.js`, `theme.js`. A window's, a question's and the toasts' markup is put into
+the page by the kit unless the page has its own with the same ids. What a product changes is in
+`kit`:
+
+```js
+kit.themeKey = 'example-theme';          // where the chosen theme is kept (zypec-theme)
+kit.onTheme = () => repaintCanvas();     // the theme changed
+kit.dialogLayer = () => 24;              // a window's z-index
+kit.onDialogClose = () => {};
+kit.drawn = drawn => drawn;              // a dropdown row's drawn label, as HTML
+kit.notes = {final: '...', gone: '...'}; // said under ask({final: true | 'gone'})
+```
+
+`ui.css` draws them from a handful of variables (`--bg`, `--raise`, `--sunk`, `--line`, `--ink`,
+`--dim`, `--faint`, `--accent`, `--accent-soft`, `--on-accent`, `--ok`, `--warn`, `--bad`), light
+and dark; a product sets its accent after it. Particles+ keeps its own stylesheets for these
+pieces, which `ui.css` was taken from.
 
 ## The relay
 

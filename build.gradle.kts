@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "dev.zypec"
-version = "1.0.0"
+version = "1.1.0"
 description = "The shared web editor of zypec's plugins: relay, tunnel and the plugin's end of it"
 
 /**
